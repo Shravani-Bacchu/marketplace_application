@@ -1,0 +1,15 @@
+#Schema for Marketplace Application
+
+type User @table {
+  id: String! @default(expr: "auth.uid")
+  username: String! @col(dataType: "varchar(50)")
+  firstName: String! @col(dataType: "varchar(100)")
+  lastName: String! @col(dataType: "varchar(100)")
+  emailaddress: String! @col(dataType: "varchar(255)")
+  userrole: UserRole!
+}
+
+enum UserRole {
+    BUYER
+    SELLER
+}
